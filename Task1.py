@@ -3,6 +3,9 @@ import math
 
 
 class Shape(ABC):
+    def __init__(self, name):
+        self.name = name
+
     @abstractmethod
     def calculate_area(self):
         pass
@@ -10,6 +13,7 @@ class Shape(ABC):
 
 class Rectangle(Shape):
     def __init__(self, length, width):
+        super().__init__("Rectangle")
         self.length = length
         self.width = width
 
@@ -19,6 +23,7 @@ class Rectangle(Shape):
 
 class Square(Shape):
     def __init__(self, side):
+        super().__init__("Square")
         self.side = side
 
     def calculate_area(self):
@@ -27,6 +32,7 @@ class Square(Shape):
 
 class Circle(Shape):
     def __init__(self, radius):
+        super().__init__("Circle")
         self.radius = radius
 
     def calculate_area(self):
@@ -35,6 +41,7 @@ class Circle(Shape):
 
 class Cylinder(Shape):
     def __init__(self, radius, height):
+        super().__init__("Cylinder")
         self.radius = radius
         self.height = height
 
@@ -43,12 +50,12 @@ class Cylinder(Shape):
 
 
 if __name__ == "__main__":
-    rect = Rectangle(10, 5)
-    square = Square(4)
-    circle = Circle(7)
-    cylinder = Cylinder(3, 8)
+    shapes = [
+        Rectangle(10, 5),
+        Square(4),
+        Circle(7),
+        Cylinder(3, 8)
+    ]
 
-    print(f"Rectangle Area: {rect.calculate_area()}")
-    print(f"Square Area: {square.calculate_area()}")
-    print(f"Circle Area: {circle.calculate_area():.2f}")
-    print(f"Cylinder Area: {cylinder.calculate_area():.2f}")
+    for shape in shapes:
+        print(f"{shape.name} Area: {shape.calculate_area():.2f}")
